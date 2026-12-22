@@ -32,8 +32,8 @@ section,header{padding:52px 0;position:relative;overflow:hidden}
 .kicker{font-size:12.5px;font-weight:700;letter-spacing:.28em;color:var(--gold);margin-bottom:10px}
 h2{font-size:27px;margin-bottom:22px}
 .glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 50px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
-a.buy{display:block;text-align:center;background:linear-gradient(180deg,#f3dcae,var(--gold-deep));color:#1b1407;font-weight:700;font-size:18px;text-decoration:none;padding:16px 20px;border-radius:14px;box-shadow:0 10px 30px -8px rgba(233,204,147,.45),inset 0 1px 0 rgba(255,255,255,.6);letter-spacing:.04em}
-a.buy:active{transform:translateY(1px)}
+a.buy,button.buy{display:block;text-align:center;background:linear-gradient(180deg,#f3dcae,var(--gold-deep));color:#1b1407;font-weight:700;font-size:18px;text-decoration:none;padding:16px 20px;border-radius:14px;box-shadow:0 10px 30px -8px rgba(233,204,147,.45),inset 0 1px 0 rgba(255,255,255,.6);letter-spacing:.04em}
+a.buy:active,button.buy:active{transform:translateY(1px)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -283,7 +283,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <p class="kicker">買之前先看</p>
     <h2>這四件事我先講清楚</h2>
     <ol class="glass">
-      <li><div><b>檢查系統需要你自己訂閱 Claude</b><span>系統裝在 Claude 電腦版裡面使用。用你在領取表單填的 Email 開通，一個 Email 用在一台電腦</span></div></li>
+      <li><div><b>檢查系統需要你自己訂閱 Claude</b><span>系統裝在 Claude 電腦版裡面使用。用你購買時填的 Email 開通，一個 Email 用在一台電腦</span></div></li>
       <li><div><b>它是風險提示，不是法律意見</b><span>沒被標出來的地方，不代表一定沒問題。個案請找執業律師</span></div></li>
       <li><div><b>不保證你不會被檢舉或被罰</b><span>主管機關看的是整體表現。它能做的是讓你少踩明顯的雷</span></div></li>
       <li><div><b>數位商品，付款後不退費</b><span>數位內容一經提供即完成，購買即表示同意排除七日解除權</span></div></li>
@@ -300,6 +300,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .buybox li{padding-left:22px;position:relative;font-size:15.5px}
 .buybox li::before{content:"";position:absolute;left:2px;top:.72em;width:9px;height:5px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
 .buybox .pay{font-size:13px;color:var(--muted);margin-top:14px}
+.buybox form{text-align:left}
+.buybox form>label:first-child{display:block;font-weight:700;margin-bottom:8px}
+.buybox input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,204,147,.45);background:rgba(0,0,0,.35);color:inherit}
+.buybox input[type=email]:focus{outline:2px solid var(--gold);outline-offset:1px}
+.buybox input[type=email]::placeholder{color:var(--muted)}
+.buybox #payerr{color:#ffb4a6;font-size:14px;margin-top:8px}
+.buybox .promo{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:12px 0 16px}
+.buybox .promo input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:#d8b26a}
+.buybox button.buy{width:100%;border:0;font-family:inherit;cursor:pointer}
+.buybox button.buy[disabled]{opacity:.65;cursor:wait}
+.buybox .priv{font-size:12.5px;line-height:1.7;color:var(--muted);text-align:left;margin-top:14px}
 .buybox .get{margin-top:20px;padding:16px;border:1px solid var(--edge);border-radius:14px;text-align:left;font-size:15px;line-height:1.75}
 .buybox .get b{display:block;color:var(--gold);margin-bottom:4px}
 .buybox .get span{display:block}
@@ -318,9 +329,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <li>一次付清，買了不會過期</li>
         <li>一年內法規有更新，免費拿新版</li>
       </ul>
-      <a class="buy" href="https://core.newebpay.com/EPG/JS2026/dfcFq3">我已閱讀並同意，立即購買</a>
+      <form id="payform" novalidate>
+        <label for="payemail">檔案要寄到哪個 Email</label>
+        <input id="payemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@gmail.com" required aria-describedby="payerr">
+        <p id="payerr" role="alert" hidden></p>
+        <label class="promo"><input id="paypromo" type="checkbox"><span>之後有新工具或新商品，寄 Email 通知我（不勾也可以）</span></label>
+        <button class="buy" type="submit">我已閱讀並同意，立即購買</button>
+      </form>
+      <noscript><a class="buy" href="https://core.newebpay.com/EPG/JS2026/dfcFq3">我已閱讀並同意，立即購買</a></noscript>
       <p class="pay">信用卡、Google Pay、超商代碼、ATM 轉帳</p>
-      <div class="get"><b>付完款怎麼拿檔案</b><span>打開藍新寄給你的付款通知信，找到訂單編號，填進領取表單</span><a href="get.html">打開領取表單</a><span>核對到付款後，檔案會自動寄到你的 Email，檢查系統在 24 小時內幫你開通</span></div>
+      <div class="get"><b>結帳時請填同一個 Email</b><span>付款成功後，檔案會自動寄過去，檢查系統也會自動開通，你不用再做任何事</span><a href="get.html">付款了但沒收到？點這裡領取</a></div>
+      <p class="priv">Email 由金孫（@fang.0721）用來寄送商品、開通檢查系統和通知版本更新，存放在 Google，要查詢、更正或刪除請私訊我。不填就沒辦法自動寄送</p>
       <p class="ask"><a class="chat" href="https://ig.me/m/fang.0721">買之前有問題，直接問我</a></p>
     </div>
   </div>
@@ -340,7 +359,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h2>大家最常問的</h2>
     <details class="glass"><summary>看完、用了就保證不會被罰嗎</summary><p>不能保證。主管機關是看整體印象判斷，沒有任何工具或書可以保證。它能做的是讓你發文前就看到明顯有風險的字</p></details>
     <details class="glass"><summary>我不是法律背景，看得懂嗎</summary><p>看得懂。電子書附條文原文和白話說明，系統的說明也都是白話，直接告訴你這句讀起來像在講什麼</p></details>
-    <details class="glass"><summary>付款後多久會收到</summary><p>付款成功後<a href="get.html" style="color:var(--gold)">填領取表單</a>，核對到付款就會自動寄出，通常幾分鐘內。ATM 和超商代碼要等款項入帳再填。沒收到先看垃圾郵件，超過一小時還沒有就私訊我 @fang.0721</p></details>
+    <details class="glass"><summary>付款後多久會收到</summary><p>信用卡大約 5 到 10 分鐘。ATM 和超商代碼要等款項入帳才會寄。沒收到先看垃圾郵件，還是沒有的話<a href="get.html" style="color:var(--gold)">填訂單編號領取</a>，或私訊我 @fang.0721</p></details>
     <details class="glass"><summary>買了之後是永久的嗎</summary><p>使用權是永久的，買了就是你的，不會過期。更新的部分是一年內免費，法規有改我會出新版</p></details>
     <details class="glass"><summary>我沒有訂閱 Claude，可以用嗎</summary><p>電子書可以直接看。檢查系統需要訂閱 Claude 才能使用，訂閱費是付給 Claude，不是付給我</p></details>
     <details class="glass"><summary>系統會直接幫我改寫文案嗎</summary><p>不會。它會告訴你往哪個方向改，改寫的範例在電子書的 51 組對照裡，兩個搭著用</p></details>
@@ -481,6 +500,29 @@ if(/^[0-9a-z]+\/[0-9a-z]+$/i.test(TAWK_ID)){
   };
   const t=document.createElement('script');t.async=true;t.src='https://embed.tawk.to/'+TAWK_ID;t.charset='UTF-8';t.setAttribute('crossorigin','*');document.head.appendChild(t);
 }
+
+/* 結帳前先登記 Email，付款後自動配對寄出 */
+(function(){
+  var PAY='https://core.newebpay.com/EPG/JS2026/dfcFq3';
+  var REG='https://docs.google.com/forms/d/e/1FAIpQLSd2TZ6gn82mdBvGE2O9YNpbmS-_bZMmH2y8MtKLKxU1Hf9ppg/formResponse';
+  var f=document.getElementById('payform'),i=document.getElementById('payemail'),e=document.getElementById('payerr'),b=f.querySelector('button'),warned='';
+  function say(t){e.textContent=t;e.hidden=!t;i.setAttribute('aria-invalid',t?'true':'false');if(t)i.focus();}
+  i.addEventListener('input',function(){say('');});
+  window.addEventListener('pageshow',function(){b.disabled=false;b.textContent='我已閱讀並同意，立即購買';});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var v=i.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v))return say('Email 格式不太對，再確認一下');
+    var d=v.split('@')[1];
+    if(/^(gmial|gmai|gamil|gmal|gnail|gmail)\.(com|con|cm|co|cmo)$/.test(d)&&d!=='gmail.com'&&warned!==v){warned=v;return say('是不是要打 @gmail.com？沒錯的話再按一次購買');}
+    b.disabled=true;b.textContent='正在前往付款頁';
+    var body=new URLSearchParams();body.set('entry.600293491',v);
+    if(document.getElementById('paypromo').checked)body.set('entry.1385304558','是');
+    var gone=false;function go(){if(!gone){gone=true;location.href=PAY;}}
+    fetch(REG,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(go,go);
+    setTimeout(go,4000);
+  });
+})();
 </script>
 </body>
 </html>
