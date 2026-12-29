@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IG 合規電子書加文案檢查系統</title>
-<meta name="description" content="發 IG 之前，先知道哪幾個字會被罰。合規電子書＋文案檢查系統＋安裝教學影片，一次買齊">
+<title>IG 合規電子書｜發文前先知道哪幾個字會被罰</title>
+<meta name="description" content="發 IG 之前，先知道哪幾個字會被罰。91 頁合規電子書、51 組改寫對照，手機就能看。有電腦的人可以加購文案檢查系統">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ksjw200121.github.io/ig-compliance/">
-<meta property="og:title" content="IG 合規電子書＋文案檢查系統｜我是金孫"><meta property="og:description" content="發 IG 之前，先知道哪幾個字會被罰。合規電子書＋文案檢查系統＋安裝教學影片，一次買齊">
+<meta property="og:title" content="IG 合規電子書｜我是金孫"><meta property="og:description" content="發 IG 之前，先知道哪幾個字會被罰。91 頁合規電子書、51 組改寫對照，手機就能看。有電腦的人可以加購文案檢查系統">
 <meta property="og:image" content="https://ksjw200121.github.io/ig-compliance/og.jpg"><meta property="og:image:width" content="1000"><meta property="og:image:height" content="1000">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Cloudflare Web Analytics（沿用原本那組） -->
@@ -178,9 +178,9 @@ section,header{overflow:clip}
 .who{margin-bottom:16px;gap:6px}.who li{font-size:12px;padding:0 10px}
 .hero h1{margin-bottom:12px}
 .hero .lead{margin-bottom:20px;line-height:1.7}
-.hero .tabs{margin-bottom:12px}
-.hero .flags summary::after{content:"點開看怎麼改、誰被罰過"}
-.hero .sample{margin-top:10px}
+.sysdemo .tabs{margin-bottom:12px}
+.sysdemo .flags summary::after{content:"點開看怎麼改、誰被罰過"}
+.hero .sample,.sysdemo .sample{margin-top:10px}
 .offer{padding-top:14px}
 .dm{margin:0 0 26px}
 .dm h2{font-size:21px;margin-bottom:12px}
@@ -228,28 +228,66 @@ section,header{overflow:clip}
 .lost{display:block;margin-top:14px;font-size:14px;color:var(--gold)}
 .bar{transition:transform .25s}.bar.off{transform:translateY(110%)}
 </style>
+<style>
+/* 改版：電子書為主，兩個方案 */
+.heroprice{display:flex;align-items:center;gap:16px;margin-top:2px}
+.heroprice .now{font-family:var(--display);font-weight:900;font-size:40px;line-height:1.1;color:var(--gold);white-space:nowrap}
+.heroprice a.buy{flex:1}
+.plan-name{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:6px}
+.pricecard+.pricecard{margin-top:14px}
+.pricecard.plan2 .pricerow .now{font-size:34px}
+a.buy.ghost{background:none;color:var(--gold);border:1px solid rgba(233,204,147,.55);box-shadow:none}
+.sysdemo{padding-top:6px}
+.sysdemo .lead2{color:var(--muted);font-size:15px;margin:10px 0 18px}
+.plans{display:grid;gap:10px;margin:6px 0 18px;text-align:left}
+.plan{display:block;cursor:pointer}
+.plan input{position:absolute;opacity:0}
+.plan span{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;background:rgba(255,255,255,.03)}
+.plan b{font-size:16px}
+.plan i{font-style:normal;font-family:var(--display);font-weight:900;font-size:19px;color:var(--gold)}
+.plan small{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.plan input:checked+span{border-color:var(--gold);background:rgba(233,204,147,.1)}
+.plan input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+</style>
 <header class="hero">
   <div class="wrap">
     <ul class="who" aria-label="適合對象"><li>美業</li><li>保健食品</li><li>直銷</li><li>保險</li><li>醫美從業</li></ul>
     <h1>發 IG 之前<br>先知道<em>哪幾個字會被罰</em></h1>
-    <p class="lead">文案貼進去，有風險的字直接標出來<br>再告訴你往哪個方向改</p>
-    <div class="tabs" role="tablist" aria-label="選一種文案">
-      <button role="tab" id="tab0" aria-selected="true">美業</button>
-      <button role="tab" id="tab1" aria-selected="false">保健食品</button>
-      <button role="tab" id="tab2" aria-selected="false">保險</button>
-    </div>
-    <div class="app glass done" id="app">
-      <div class="bar-top"><i></i><i></i><i></i><span>文案風險提示器</span></div>
-      <div class="pane">
-        <p class="label">你貼進去的文案</p>
-        <div class="copybox" id="copy"></div>
-        <div class="status"><span class="count" id="count"></span><button type="button" id="again">再檢查一次</button></div>
-        <div class="flags" id="flags"></div>
-      </div>
-    </div>
-    <p class="sample">這是示範，文案是我寫的。標記說明、調整方向和裁罰案例，都是系統規則庫裡的真實內容</p>
+    <p class="lead">91 頁合規電子書，51 組改寫對照<br><b>手機就能看</b>，不知道怎麼改就翻開照著改</p>
+    <div class="heroprice"><span class="now num">NT$888</span><a class="buy" href="#buy" data-plan="ebook">我要買</a></div>
+    <p class="sample">PDF 檔，付款後自動寄到你的 Email</p>
   </div>
 </header>
+
+<section class="items">
+  <div class="wrap">
+    <p class="kicker">合規電子書</p>
+    <h2>不知道怎麼改，翻開照著改</h2>
+    <div class="vs glass">
+      <div><p class="x">三天消除細紋，親眼可見</p><p class="o">使用一段時間後，感覺肌膚更有光澤（個人感受，因人而異）</p></div>
+      <div><p class="x">燃脂排毒，打造易瘦體質</p><p class="o">含膳食纖維，是日常飲食的補充選擇</p></div>
+      <div><p class="x">保證每年配回現金，完全不用擔心</p><p class="o">部分商品設有生存保險金給付設計，給付方式依契約約定</p></div>
+    </div>
+    <div class="pages" tabindex="0" aria-label="電子書內頁">
+      <figure><img src="page-contrast.webp" width="880" height="636" loading="lazy" alt="電子書第 26 頁，美業高風險說法和相對保守寫法的對照表"><figcaption>第 26 頁　美業改寫對照</figcaption></figure>
+      <figure><img src="page-insure.webp" width="880" height="636" loading="lazy" alt="電子書第 52 頁，保險業高風險說法和相對保守寫法的對照表"><figcaption>第 52 頁　保險改寫對照</figcaption></figure>
+      <figure><img src="page-after.webp" width="880" height="636" loading="lazy" alt="電子書第 80 頁，收到通知的第一個小時先做哪四件事"><figcaption>第 80 頁　收到通知先做什麼</figcaption></figure>
+    </div>
+    <div class="item glass">
+      <div class="stat">
+        <div><b class="num">91</b><span>頁</span></div>
+        <div><b class="num">51</b><span>組改寫對照</span></div>
+        <div><b class="num">11</b><span>部法規</span></div>
+      </div>
+      <ul>
+        <li>美業、直銷與保健食品、保險、醫美從業人員各有專章</li>
+        <li>每頁頁尾標示法條出處和校閱日，自己也查得到</li>
+        <li>附發文前檢查清單、免責聲明範本、高風險詞彙速查</li>
+      </ul>
+    </div>
+    <p class="sample">保守寫法是降低風險的示例，不代表一定合規</p>
+  </div>
+</section>
 
 <section class="offer" id="offer">
   <div class="wrap">
@@ -262,48 +300,32 @@ section,header{overflow:clip}
       <p>粉絲私訊原文截圖，講的是我的 IG 貼文，不是商品使用心得</p>
     </div>
     <div class="pricecard glass">
-      <div class="pricerow"><span class="now num">NT$1,999</span><span class="later num">1 月 11 日起 NT$6,990</span></div>
-      <p class="until">早鳥價到 1 月 10 日<b class="left"></b></p>
+      <p class="plan-name">合規電子書</p>
+      <div class="pricerow"><span class="now num">NT$888</span></div>
       <ul class="pack">
-        <li><b>文案檢查系統</b>發文前貼上文案和圖片，有風險的字直接標出來</li>
-        <li><b>91 頁合規電子書</b>51 組改寫對照，照著改</li>
-        <li><b>安裝教學影片</b>一步一步帶你裝，不用會寫程式</li>
+        <li><b>91 頁合規電子書</b>PDF 檔，手機就能看</li>
+        <li><b>51 組改寫對照</b>美業、直銷與保健食品、保險、醫美從業人員各有專章</li>
+        <li><b>發文前檢查清單</b>還有高風險詞彙速查和免責聲明範本</li>
       </ul>
-      <a class="buy" href="#buy">我要買</a>
+      <a class="buy" href="#buy" data-plan="ebook">我要買</a>
       <ul class="facts">
         <li><b>一次付清</b>不是月費</li>
         <li><b>不會過期</b>買了就是你的</li>
         <li><b>免費更新</b>一年內</li>
       </ul>
-      <p class="need"><b>檢查系統要用電腦，也要自己訂閱 Claude</b><br>電子書是 PDF，手機就能看</p>
     </div>
-  </div>
-</section>
-
-<section class="demo">
-  <div class="wrap">
-    <p class="kicker">文案檢查系統</p>
-    <h2>這是系統的真實畫面</h2>
-    <div class="real">
-      <div class="shots" id="shots" tabindex="0" aria-label="系統真實畫面">
-        <figure><img src="shot-input.webp" width="900" height="900" alt="文案風險提示器的輸入畫面：選行業、選賣產品或推服務、貼上文案、放圖片" loading="lazy"><figcaption><b>1</b>選行業、貼文案、放圖片</figcaption></figure>
-        <figure><img src="shot-result.webp" width="900" height="913" alt="檢查結果：文案裡的保證和痘痘被標出來，說明這句在講什麼、為什麼被標出來、先確認哪幾件事" loading="lazy"><figcaption><b>2</b>有風險的字直接標出來，告訴你為什麼</figcaption></figure>
-        <figure><img src="shot-case.webp" width="900" height="913" alt="有人這樣講被罰過：真實訴願決定書的原句、官方怎麼說、裁罰金額" loading="lazy"><figcaption><b>3</b>附上真的被罰過的案例和金額</figcaption></figure>
-      </div>
-      <div class="shot-nav"><button type="button" id="prev" aria-label="上一張">←</button><button type="button" id="next" aria-label="下一張">→</button></div>
+    <div class="pricecard glass plan2">
+      <p class="plan-name">電子書加文案檢查系統</p>
+      <div class="pricerow"><span class="now num">NT$1,999</span><span class="later num">1 月 11 日起 NT$6,990</span></div>
+      <p class="until">早鳥價到 1 月 10 日<b class="left"></b></p>
+      <ul class="pack">
+        <li><b>上面的電子書</b>內容一樣</li>
+        <li><b>文案檢查系統</b>發文前貼上文案和圖片，有風險的字直接標出來</li>
+        <li><b>安裝教學影片</b>一步一步帶你裝，不用會寫程式</li>
+      </ul>
+      <a class="buy ghost" href="#buy" data-plan="bundle">我要買這個組合</a>
+      <p class="need"><b>檢查系統要用電腦，也要自己訂閱 Claude</b><br>只有手機的話，買電子書就好</p>
     </div>
-    <ul class="nums">
-      <li class="glass"><b class="num">40+</b>條規則</li>
-      <li class="glass"><b class="num">40+</b>個真實裁罰案例</li>
-      <li class="glass"><b class="num">4</b>個行業</li>
-    </ul>
-    <ul class="also">
-      <li><b>圖片也能看</b>前後對比圖、顧客私訊和見證截圖、圖上的字，都會一起看</li>
-      <li><b>hashtag 也算</b>標籤裡放了病名或效果詞，一樣標出來</li>
-      <li><b>不存檔</b>你的文案和圖片不存檔、不記錄，看完就刪</li>
-      <li><b>會自己更新</b>規則和案例有新的會自動換上，不用重裝</li>
-    </ul>
-    <p class="sample">2026 年 12 月的數字，目前有美業、美甲、保險、保健食品</p>
   </div>
 </section>
 
@@ -341,33 +363,53 @@ section,header{overflow:clip}
   </div>
 </section>
 
-<section class="items">
+<section class="demo sysdemo" id="system">
   <div class="wrap">
-    <p class="kicker">合規電子書</p>
-    <h2>不知道怎麼改，翻開照著改</h2>
-    <div class="vs glass">
-      <div><p class="x">三天消除細紋，親眼可見</p><p class="o">使用一段時間後，感覺肌膚更有光澤（個人感受，因人而異）</p></div>
-      <div><p class="x">燃脂排毒，打造易瘦體質</p><p class="o">含膳食纖維，是日常飲食的補充選擇</p></div>
-      <div><p class="x">保證每年配回現金，完全不用擔心</p><p class="o">部分商品設有生存保險金給付設計，給付方式依契約約定</p></div>
+    <p class="kicker">有電腦的人可以加這個</p>
+    <h2>文案檢查系統<br>貼上文案，有風險的字直接標出來</h2>
+    <p class="lead2">跟電子書一起買是 NT$1,999。要用電腦，也要自己訂閱 Claude</p>
+    <div class="tabs" role="tablist" aria-label="選一種文案">
+      <button role="tab" id="tab0" aria-selected="true">美業</button>
+      <button role="tab" id="tab1" aria-selected="false">保健食品</button>
+      <button role="tab" id="tab2" aria-selected="false">保險</button>
     </div>
-    <div class="pages" tabindex="0" aria-label="電子書內頁">
-      <figure><img src="page-contrast.webp" width="880" height="636" loading="lazy" alt="電子書第 26 頁，美業高風險說法和相對保守寫法的對照表"><figcaption>第 26 頁　美業改寫對照</figcaption></figure>
-      <figure><img src="page-insure.webp" width="880" height="636" loading="lazy" alt="電子書第 52 頁，保險業高風險說法和相對保守寫法的對照表"><figcaption>第 52 頁　保險改寫對照</figcaption></figure>
-      <figure><img src="page-after.webp" width="880" height="636" loading="lazy" alt="電子書第 80 頁，收到通知的第一個小時先做哪四件事"><figcaption>第 80 頁　收到通知先做什麼</figcaption></figure>
-    </div>
-    <div class="item glass">
-      <div class="stat">
-        <div><b class="num">91</b><span>頁</span></div>
-        <div><b class="num">51</b><span>組改寫對照</span></div>
-        <div><b class="num">11</b><span>部法規</span></div>
+    <div class="app glass done" id="app">
+      <div class="bar-top"><i></i><i></i><i></i><span>文案風險提示器</span></div>
+      <div class="pane">
+        <p class="label">你貼進去的文案</p>
+        <div class="copybox" id="copy"></div>
+        <div class="status"><span class="count" id="count"></span><button type="button" id="again">再檢查一次</button></div>
+        <div class="flags" id="flags"></div>
       </div>
-      <ul>
-        <li>美業、直銷與保健食品、保險、醫美從業人員各有專章</li>
-        <li>每頁頁尾標示法條出處和校閱日，自己也查得到</li>
-        <li>附發文前檢查清單、免責聲明範本、高風險詞彙速查</li>
-      </ul>
     </div>
-    <p class="sample">保守寫法是降低風險的示例，不代表一定合規</p>
+    <p class="sample">這是示範，文案是我寫的。標記說明、調整方向和裁罰案例，都是系統規則庫裡的真實內容</p>
+  </div>
+</section>
+
+<section class="demo">
+  <div class="wrap">
+    <p class="kicker">組合才有</p>
+    <h2>這是系統的真實畫面</h2>
+    <div class="real">
+      <div class="shots" id="shots" tabindex="0" aria-label="系統真實畫面">
+        <figure><img src="shot-input.webp" width="900" height="900" alt="文案風險提示器的輸入畫面：選行業、選賣產品或推服務、貼上文案、放圖片" loading="lazy"><figcaption><b>1</b>選行業、貼文案、放圖片</figcaption></figure>
+        <figure><img src="shot-result.webp" width="900" height="913" alt="檢查結果：文案裡的保證和痘痘被標出來，說明這句在講什麼、為什麼被標出來、先確認哪幾件事" loading="lazy"><figcaption><b>2</b>有風險的字直接標出來，告訴你為什麼</figcaption></figure>
+        <figure><img src="shot-case.webp" width="900" height="913" alt="有人這樣講被罰過：真實訴願決定書的原句、官方怎麼說、裁罰金額" loading="lazy"><figcaption><b>3</b>附上真的被罰過的案例和金額</figcaption></figure>
+      </div>
+      <div class="shot-nav"><button type="button" id="prev" aria-label="上一張">←</button><button type="button" id="next" aria-label="下一張">→</button></div>
+    </div>
+    <ul class="nums">
+      <li class="glass"><b class="num">40+</b>條規則</li>
+      <li class="glass"><b class="num">40+</b>個真實裁罰案例</li>
+      <li class="glass"><b class="num">4</b>個行業</li>
+    </ul>
+    <ul class="also">
+      <li><b>圖片也能看</b>前後對比圖、顧客私訊和見證截圖、圖上的字，都會一起看</li>
+      <li><b>hashtag 也算</b>標籤裡放了病名或效果詞，一樣標出來</li>
+      <li><b>不存檔</b>你的文案和圖片不存檔、不記錄，看完就刪</li>
+      <li><b>會自己更新</b>規則和案例有新的會自動換上，不用重裝</li>
+    </ul>
+    <p class="sample">2026 年 12 月的數字，目前有美業、美甲、保險、保健食品</p>
   </div>
 </section>
 
@@ -396,7 +438,7 @@ section,header{overflow:clip}
     <p class="kicker">買之前先看</p>
     <h2>這四件事我先講清楚</h2>
     <ol class="glass">
-      <li><div><b>檢查系統需要電腦和 Claude 訂閱</b><span>系統裝在 Claude 電腦版裡面用，訂閱費是另外付給 Claude。Pro 方案美國定價一個月 20 美元，實際價格看 Claude 官網。一個 Email 用在一台電腦</span></div></li>
+      <li><div><b>買組合的話，檢查系統需要電腦和 Claude 訂閱</b><span>系統裝在 Claude 電腦版裡面用，訂閱費是另外付給 Claude。Pro 方案美國定價一個月 20 美元，實際價格看 Claude 官網。一個 Email 用在一台電腦</span></div></li>
       <li><div><b>它是風險提示，不是法律意見</b><span>沒被標出來的地方，不代表一定沒問題。個案請找執業律師</span></div></li>
       <li><div><b>不保證你不會被檢舉或被罰</b><span>主管機關看的是整體表現。它能做的是讓你少踩明顯的雷</span></div></li>
       <li><div><b>數位商品，付款後不退費</b><span>數位內容一經提供即完成，購買即表示同意排除七日解除權</span></div></li>
@@ -407,10 +449,17 @@ section,header{overflow:clip}
 <section class="buybox" id="buy">
   <div class="wrap">
     <div class="card glass">
-      <p class="kicker">電子書加文案檢查系統</p>
-      <p class="now num">NT$1,999</p>
-      <p class="was num">1 月 11 日起 NT$6,990</p>
-      <p class="was">早鳥價到 1 月 10 日<b class="left" style="color:var(--gold)"></b></p>
+      <p class="kicker">選一個方案</p>
+      <div class="plans" role="radiogroup" aria-label="方案">
+        <label class="plan"><input type="radio" name="plan" value="ebook" checked><span><b>合規電子書</b><i class="num">NT$888</i><small>PDF 檔，手機就能看</small></span></label>
+        <label class="plan"><input type="radio" name="plan" value="bundle"><span><b>電子書加文案檢查系統</b><i class="num">NT$1,999</i><small>要用電腦，也要自己訂閱 Claude</small></span></label>
+      </div>
+      <p class="now num" id="paynow">NT$888</p>
+      <p class="was" id="was-ebook">合規電子書，91 頁 PDF</p>
+      <div id="was-bundle" hidden>
+        <p class="was num">1 月 11 日起 NT$6,990</p>
+        <p class="was">早鳥價到 1 月 10 日<b class="left" style="color:var(--gold)"></b></p>
+      </div>
       <ol class="flow">
         <li><b>填 Email</b>檔案寄到這裡</li>
         <li><b>付款</b>刷卡或轉帳</li>
@@ -422,11 +471,13 @@ section,header{overflow:clip}
         <p id="payerr" role="alert" hidden></p>
         <p class="same">下一頁付款時，請填<b>一樣的 Email</b>，系統才能自動寄給你</p>
         <label class="promo"><input id="paypromo" type="checkbox"><span>之後有新工具或新商品，寄 Email 通知我（不勾也可以）</span></label>
-        <p class="agree">按下去之前，請確認你知道<br><b>檢查系統要用電腦，也要自己訂閱 Claude</b><br><b>數位商品，付款後不退費</b><br><a href="#know">看完整說明</a></p>
+        <p class="agree" id="agree-ebook">按下去之前，請確認你知道<br><b>數位商品，付款後不退費</b><br><a href="#know">看完整說明</a></p>
+        <p class="agree" id="agree-bundle" hidden>按下去之前，請確認你知道<br><b>檢查系統要用電腦，也要自己訂閱 Claude</b><br><b>數位商品，付款後不退費</b><br><a href="#know">看完整說明</a></p>
         <button class="buy" type="submit">我已閱讀並同意，立即購買</button>
       </form>
-      <noscript><a class="buy" href="https://core.newebpay.com/EPG/JS2026/dfcFq3">我已閱讀並同意，立即購買</a></noscript>
-      <p class="pay">信用卡、Google Pay、超商代碼、ATM 轉帳</p>
+      <noscript><a class="buy" href="https://core.newebpay.com/EPG/JS2026/hySmp0">我已閱讀並同意，立即購買</a></noscript>
+      <p class="pay" id="pay-ebook">信用卡、超商代碼、ATM 轉帳</p>
+      <p class="pay" id="pay-bundle" hidden>信用卡、Google Pay、超商代碼、ATM 轉帳</p>
       <a class="lost" href="get.html">付款了但沒收到？點這裡領取</a>
       <p class="priv">Email 由金孫（@fang.0721）用來寄送商品、開通檢查系統和通知版本更新，存放在 Google，要查詢、更正或刪除請私訊我。不填就沒辦法自動寄送</p>
       <p class="ask"><a class="chat" href="https://ig.me/m/fang.0721">買之前有問題，直接問我</a></p>
@@ -452,6 +503,7 @@ section,header{overflow:clip}
     <details class="glass"><summary>我沒有訂閱 Claude，可以用嗎</summary><p>電子書可以直接看。檢查系統需要訂閱 Claude 才能使用，訂閱費是付給 Claude，不是付給我</p></details>
     <details class="glass"><summary>只有手機可以用嗎</summary><p>電子書可以，它是 PDF。檢查系統要裝在電腦的 Claude 裡，只有手機的話沒辦法用</p></details>
     <details class="glass"><summary>系統會直接幫我改寫文案嗎</summary><p>不會。它會告訴你往哪個方向改，改寫的範例在電子書的 51 組對照裡，兩個搭著用</p></details>
+    <details class="glass"><summary>先買電子書，之後可以加檢查系統嗎</summary><p>可以，私訊我 @fang.0721 就好</p></details>
     <details class="glass"><summary>我以前買過電子書</summary><p>你原本的電子書更新權益不變。檢查系統的部分請私訊我 @fang.0721</p></details>
     <details class="glass"><summary>這是法律意見嗎</summary><p>不是。我不是律師，這是法規資訊的整理和風險提示，不成立委任關係。遇到個案請找執業律師</p></details>
     <div class="askbox glass">
@@ -479,7 +531,7 @@ section,header{overflow:clip}
 
 <div class="bar off" id="bar">
   <div class="in">
-    <div class="p num">NT$1,999<small>早鳥到 1/10</small></div>
+    <div class="p num"><span id="barnow">NT$888</span><small id="barsub">合規電子書</small></div>
     <a class="buy" href="#buy">我要買</a>
   </div>
 </div>
@@ -571,8 +623,20 @@ if(/^[0-9a-z]+\/[0-9a-z]+$/i.test(TAWK_ID)){
 
 /* 結帳前先登記 Email，付款後自動配對寄出 */
 (function(){
-  var PAY='https://core.newebpay.com/EPG/JS2026/dfcFq3';
+  var PAYS={ebook:'https://core.newebpay.com/EPG/JS2026/hySmp0',bundle:'https://core.newebpay.com/EPG/JS2026/dfcFq3'};
   var REG='https://docs.google.com/forms/d/e/1FAIpQLSd2TZ6gn82mdBvGE2O9YNpbmS-_bZMmH2y8MtKLKxU1Hf9ppg/formResponse';
+  function plan(){var r=document.querySelector('input[name=plan]:checked');return r&&r.value==='bundle'?'bundle':'ebook';}
+  function show(){
+    var b=plan()==='bundle',$=function(x){return document.getElementById(x)};
+    $('paynow').textContent=b?'NT$1,999':'NT$888';
+    $('was-ebook').hidden=b;$('was-bundle').hidden=!b;$('pay-ebook').hidden=b;$('pay-bundle').hidden=!b;$('agree-ebook').hidden=b;$('agree-bundle').hidden=!b;
+    $('barnow').textContent=b?'NT$1,999':'NT$888';$('barsub').textContent=b?'電子書加檢查系統':'合規電子書';
+  }
+  document.querySelectorAll('input[name=plan]').forEach(function(r){r.addEventListener('change',show)});
+  document.querySelectorAll('a[data-plan]').forEach(function(a){a.addEventListener('click',function(){
+    var r=document.querySelector('input[name=plan][value='+a.getAttribute('data-plan')+']');if(r){r.checked=true;show();}
+  })});
+  window.addEventListener('pageshow',show);
   var f=document.getElementById('payform'),i=document.getElementById('payemail'),e=document.getElementById('payerr'),b=f.querySelector('button'),warned='';
   function say(t){e.textContent=t;e.hidden=!t;i.setAttribute('aria-invalid',t?'true':'false');if(t)i.focus();}
   i.addEventListener('input',function(){say('');});
@@ -586,7 +650,7 @@ if(/^[0-9a-z]+\/[0-9a-z]+$/i.test(TAWK_ID)){
     b.disabled=true;b.textContent='正在前往付款頁';
     var body=new URLSearchParams();body.set('entry.600293491',v);
     if(document.getElementById('paypromo').checked)body.set('entry.1385304558','是');
-    var gone=false;function go(){if(!gone){gone=true;location.href=PAY;}}
+    var gone=false;function go(){if(!gone){gone=true;location.href=PAYS[plan()];}}
     fetch(REG,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(go,go);
     setTimeout(go,4000);
   });
