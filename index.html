@@ -158,10 +158,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .buybox .pay{font-size:13px;color:var(--muted);margin-top:14px}
 .buybox form{text-align:left}
 .buybox form>label:first-child{display:block;font-weight:700;margin-bottom:8px}
-.buybox input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,204,147,.45);background:rgba(0,0,0,.35);color:inherit}
-.buybox input[type=email]:focus{outline:2px solid var(--gold);outline-offset:1px}
-.buybox input[type=email]::placeholder{color:var(--muted)}
-.buybox #payerr{color:#ffb4a6;font-size:14px;margin-top:8px}
+.buybox :is(#payemail,#payig){width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:14px 16px;border-radius:12px;border:1px solid rgba(233,204,147,.45);background:rgba(0,0,0,.35);color:inherit}
+.buybox :is(#payemail,#payig):focus{outline:2px solid var(--gold);outline-offset:1px}
+.buybox :is(#payemail,#payig)::placeholder{color:var(--muted)}
+.buybox label[for=payemail]{display:block;margin-top:22px;font-weight:700}
+.buybox :is(#payerr,#igerr){color:#ffb4a6;font-size:14px;margin-top:8px}
 .buybox .promo{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin:12px 0 16px}
 .buybox .promo input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:#d8b26a}
 .buybox button.buy{width:100%;border:0;font-family:inherit;cursor:pointer}
@@ -461,11 +462,15 @@ a.buy.ghost{background:none;color:var(--gold);border:1px solid rgba(233,204,147,
         <p class="was">早鳥價到 1 月 10 日<b class="left" style="color:var(--gold)"></b></p>
       </div>
       <ol class="flow">
-        <li><b>填 Email</b>檔案寄到這裡</li>
+        <li><b>填 IG 和 Email</b>檔案寄到信箱</li>
         <li><b>付款</b>刷卡或轉帳</li>
         <li><b>收信</b>自動寄給你</li>
       </ol>
       <form id="payform" novalidate>
+        <label for="payig">你的 IG 帳號</label>
+        <input id="payig" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="例如 fang.0721" required aria-describedby="igerr ighint">
+        <p id="igerr" role="alert" hidden></p>
+        <p class="same" id="ighint">檔案沒收到或安裝卡住，我直接私訊你</p>
         <label for="payemail">檔案要寄到哪個 Email</label>
         <input id="payemail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@gmail.com" required aria-describedby="payerr">
         <p id="payerr" role="alert" hidden></p>
@@ -478,8 +483,8 @@ a.buy.ghost{background:none;color:var(--gold);border:1px solid rgba(233,204,147,
       <noscript><a class="buy" href="https://core.newebpay.com/EPG/JS2026/hySmp0">我已閱讀並同意，立即購買</a></noscript>
       <p class="pay" id="pay-ebook">信用卡、超商代碼、ATM 轉帳</p>
       <p class="pay" id="pay-bundle" hidden>信用卡、Google Pay、超商代碼、ATM 轉帳</p>
-      <a class="lost" href="get.html">付款了但沒收到？點這裡領取</a>
-      <p class="priv">Email 由金孫（@fang.0721）用來寄送商品、開通檢查系統和通知版本更新，存放在 Google，要查詢、更正或刪除請私訊我。不填就沒辦法自動寄送</p>
+      <a class="lost" href="get.html">付款超過 10 分鐘還沒收到？點這裡領取</a>
+      <p class="priv">IG 帳號和 Email 由金孫（@fang.0721）用來寄送商品、開通檢查系統、售後聯絡和通知版本更新，也會記下你是從哪個連結進來的，存放在 Google，要查詢、更正或刪除請私訊我。不填就沒辦法自動寄送</p>
       <p class="ask"><a class="chat" href="https://ig.me/m/fang.0721">買之前有問題，直接問我</a></p>
     </div>
   </div>
@@ -637,18 +642,31 @@ if(/^[0-9a-z]+\/[0-9a-z]+$/i.test(TAWK_ID)){
     var r=document.querySelector('input[name=plan][value='+a.getAttribute('data-plan')+']');if(r){r.checked=true;show();}
   })});
   window.addEventListener('pageshow',show);
+  /* 記住從哪個連結進來（網址後面的 ?from=），結帳時一起登記 */
+  var from='';
+  try{
+    from=(new URLSearchParams(location.search).get('from')||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,30);
+    if(from)localStorage.setItem('jf',from+'|'+Date.now());
+    else{var o=(localStorage.getItem('jf')||'').split('|');if(o[1]&&Date.now()-o[1]<14*864e5)from=o[0];}
+  }catch(x){}
+  var g=document.getElementById('payig'),ge=document.getElementById('igerr');
+  function igsay(t){ge.textContent=t;ge.hidden=!t;g.setAttribute('aria-invalid',t?'true':'false');if(t)g.focus();}
+  g.addEventListener('input',function(){igsay('');});
   var f=document.getElementById('payform'),i=document.getElementById('payemail'),e=document.getElementById('payerr'),b=f.querySelector('button'),warned='';
   function say(t){e.textContent=t;e.hidden=!t;i.setAttribute('aria-invalid',t?'true':'false');if(t)i.focus();}
   i.addEventListener('input',function(){say('');});
   window.addEventListener('pageshow',function(){b.disabled=false;b.textContent='我已閱讀並同意，立即購買';});
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
+    var ig=g.value.trim().toLowerCase().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//,'').replace(/^@+/,'').split(/[\/?#]/)[0].trim();
+    if(!ig)return igsay('填一下 IG 帳號，沒有的話打「沒有」');
+    if(!/^[a-z0-9._]{1,30}$/.test(ig)&&!/^(沒有|無|没有)$/.test(ig))return igsay('IG 帳號只會有英文、數字、點和底線，不是填暱稱');
     var v=i.value.trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v))return say('Email 格式不太對，再確認一下');
     var d=v.split('@')[1];
     if(/^(gmial|gmai|gamil|gmal|gnail|gmail)\.(com|con|cm|co|cmo)$/.test(d)&&d!=='gmail.com'&&warned!==v){warned=v;return say('是不是要打 @gmail.com？沒錯的話再按一次購買');}
     b.disabled=true;b.textContent='正在前往付款頁';
-    var body=new URLSearchParams();body.set('entry.600293491',v);
+    var body=new URLSearchParams();body.set('entry.600293491',v);body.set('entry.1551152242',ig);if(from)body.set('entry.863574542',from);
     if(document.getElementById('paypromo').checked)body.set('entry.1385304558','是');
     var gone=false;function go(){if(!gone){gone=true;location.href=PAYS[plan()];}}
     fetch(REG,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(go,go);
